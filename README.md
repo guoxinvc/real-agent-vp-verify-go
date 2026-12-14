@@ -1,6 +1,6 @@
 # Real-Agent VP 验证 SDK（Go）
 
-业务系统收到用户智能体出示的实名声明后，需要先判断这份声明是否可信。本 SDK 面向验证方，一次调用即可完成 Real-Agent VP 的四项核心校验：出示方签名有效、内层实名凭证确由国信签发、凭证仍在有效期内、凭证归属于出示方本人；同时支持 nonce 防重放与 aud 受众比对。验证方无需自行实现国密 SM2 与 SD-JWT 的细节，接入后可直接将「该智能体已完成实名关联」作为业务判断依据。
+业务系统收到用户智能体出示的实名声明后，需要先判断这份声明是否可信。本 SDK 面向验证方，一次调用即可完成 Real-Agent VP 的五项核心校验：出示方签名有效、内层实名凭证确由国信签发、凭证仍在有效期内、凭证未被吊销、凭证归属于出示方本人；同时支持 nonce 防重放与 aud 受众比对。验证方无需自行实现国密 SM2 与 SD-JWT 的细节，接入后可直接将「该智能体已完成实名关联」作为业务判断依据。
 
 ## 安装
 
@@ -15,6 +15,7 @@ replace realagent/vp-sdk => ./third_party/real-agent-vp-verify-go
 ## 环境要求
 
 - Go 1.26.3+（`go.mod` 声明 `go 1.26.3`）
+- 验签时需能访问内层 VC 的 `credentialStatus` 状态接口（默认超时 5 秒）
 
 ## 签名验证模型
 
@@ -73,6 +74,12 @@ if errors.As(err, &ve) {
         // aud 不匹配(受众校验)
     case vpsdk.ReasonValidityWindowConflict:
         // VP 的 iat/exp 越过 VC 的 validFrom/validUntil 窗口
+    case vpsdk.ReasonCredentialRevoked:
+        // 凭证已吊销
+    case vpsdk.ReasonCredentialStatusInvalid:
+        // 凭证缺少合法的 credentialStatus
+    case vpsdk.ReasonCredentialStatusUnavailable:
+        // 凭证状态查询失败
     }
     log.Printf("stage=%s field=%s: %s", ve.Stage, ve.Field, ve.Message)
 }

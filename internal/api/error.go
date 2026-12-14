@@ -22,26 +22,32 @@ const (
 	ReasonValidityOutOfRange
 	ReasonValidityWindowConflict
 	ReasonHolderMismatch
+	ReasonCredentialRevoked
+	ReasonCredentialStatusInvalid
+	ReasonCredentialStatusUnavailable
 )
 
 // reasonMax 上限值用于测试和文档。
-var reasonMax = ReasonHolderMismatch
+var reasonMax = ReasonCredentialStatusUnavailable
 
 var reasonNames = [...]string{
-	0:                           "Unknown",
-	ReasonInvalidArgument:        "InvalidArgument",
-	ReasonMalformedJWT:           "MalformedJWT",
-	ReasonHeaderInvalid:          "HeaderInvalid",
-	ReasonPayloadInvalid:         "PayloadInvalid",
-	ReasonKeyNotFound:            "KeyNotFound",
-	ReasonSigInvalid:             "SigInvalid",
-	ReasonDigestMissing:          "DigestMissing",
-	ReasonDisclosureInvalid:      "DisclosureInvalid",
-	ReasonNonceMismatch:          "NonceMismatch",
-	ReasonAudMismatch:            "AudMismatch",
-	ReasonValidityOutOfRange:     "ValidityOutOfRange",
-	ReasonValidityWindowConflict: "ValidityWindowConflict",
-	ReasonHolderMismatch:         "HolderMismatch",
+	0:                                 "Unknown",
+	ReasonInvalidArgument:             "InvalidArgument",
+	ReasonMalformedJWT:                "MalformedJWT",
+	ReasonHeaderInvalid:               "HeaderInvalid",
+	ReasonPayloadInvalid:              "PayloadInvalid",
+	ReasonKeyNotFound:                 "KeyNotFound",
+	ReasonSigInvalid:                  "SigInvalid",
+	ReasonDigestMissing:               "DigestMissing",
+	ReasonDisclosureInvalid:           "DisclosureInvalid",
+	ReasonNonceMismatch:               "NonceMismatch",
+	ReasonAudMismatch:                 "AudMismatch",
+	ReasonValidityOutOfRange:          "ValidityOutOfRange",
+	ReasonValidityWindowConflict:      "ValidityWindowConflict",
+	ReasonHolderMismatch:              "HolderMismatch",
+	ReasonCredentialRevoked:           "CredentialRevoked",
+	ReasonCredentialStatusInvalid:     "CredentialStatusInvalid",
+	ReasonCredentialStatusUnavailable: "CredentialStatusUnavailable",
 }
 
 // String 返回 Reason 的可读名。

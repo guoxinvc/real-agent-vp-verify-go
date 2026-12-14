@@ -11,6 +11,7 @@ import (
 	"realagent/vp-sdk/internal/sdjwt"
 	"realagent/vp-sdk/internal/sm2"
 	"realagent/vp-sdk/internal/sm3"
+	"realagent/vp-sdk/internal/status"
 	"realagent/vp-sdk/internal/validity"
 )
 
@@ -89,6 +90,11 @@ func verifyVC(ctx context.Context, vcSdJwt, issuerPublicKey string, opts []api.O
 		return nil, err
 	}
 
+	// 强制状态校验:0/2 通过,1 吊销,3 过期,其他/查询失败 fail-closed
+	if err := status.Verify(ctx, payload.CredentialStatus); err != nil {
+		return nil, err
+	}
+
 	return &api.VCVerifyResult{
 		Issuer:            payload.Issuer,
 		IssuedAt:          optionalTime(payload.IssuedAt),
@@ -144,14 +150,15 @@ func parseOptionalRFC3339(s, field string) (*time.Time, error) {
 //   - issuer / validFrom / validUntil 是 W3C VC 数据模型字段
 //   - iat 是 JWT 标准 NumericDate(int64,UNIX 秒)
 type vcPayload struct {
-	Issuer            string         `json:"issuer"`
-	Subject           string         `json:"sub"`
-	SDAlg             string         `json:"_sd_alg"`
-	SD                []string       `json:"_sd"`
-	CredentialSubject map[string]any `json:"credentialSubject"`
-	IssuedAt          int64          `json:"iat,omitempty"`
-	ValidFrom         string         `json:"validFrom,omitempty"`
-	ValidUntil        string         `json:"validUntil,omitempty"`
+	Issuer            string          `json:"issuer"`
+	Subject           string          `json:"sub"`
+	SDAlg             string          `json:"_sd_alg"`
+	SD                []string        `json:"_sd"`
+	CredentialSubject map[string]any  `json:"credentialSubject"`
+	IssuedAt          int64           `json:"iat,omitempty"`
+	ValidFrom         string          `json:"validFrom,omitempty"`
+	ValidUntil        string          `json:"validUntil,omitempty"`
+	CredentialStatus  json.RawMessage `json:"credentialStatus"`
 }
 
 func decodePayload(pB64 string) (*vcPayload, error) {

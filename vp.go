@@ -36,19 +36,22 @@ type (
 
 // ===== Reason 常量再导出 =====
 const (
-	ReasonInvalidArgument        = api.ReasonInvalidArgument
-	ReasonMalformedJWT           = api.ReasonMalformedJWT
-	ReasonHeaderInvalid          = api.ReasonHeaderInvalid
-	ReasonPayloadInvalid         = api.ReasonPayloadInvalid
-	ReasonKeyNotFound            = api.ReasonKeyNotFound
-	ReasonSigInvalid             = api.ReasonSigInvalid
-	ReasonDigestMissing          = api.ReasonDigestMissing
-	ReasonDisclosureInvalid      = api.ReasonDisclosureInvalid
-	ReasonNonceMismatch          = api.ReasonNonceMismatch
-	ReasonAudMismatch            = api.ReasonAudMismatch
-	ReasonValidityOutOfRange     = api.ReasonValidityOutOfRange
-	ReasonValidityWindowConflict = api.ReasonValidityWindowConflict
-	ReasonHolderMismatch         = api.ReasonHolderMismatch
+	ReasonInvalidArgument             = api.ReasonInvalidArgument
+	ReasonMalformedJWT                = api.ReasonMalformedJWT
+	ReasonHeaderInvalid               = api.ReasonHeaderInvalid
+	ReasonPayloadInvalid              = api.ReasonPayloadInvalid
+	ReasonKeyNotFound                 = api.ReasonKeyNotFound
+	ReasonSigInvalid                  = api.ReasonSigInvalid
+	ReasonDigestMissing               = api.ReasonDigestMissing
+	ReasonDisclosureInvalid           = api.ReasonDisclosureInvalid
+	ReasonNonceMismatch               = api.ReasonNonceMismatch
+	ReasonAudMismatch                 = api.ReasonAudMismatch
+	ReasonValidityOutOfRange          = api.ReasonValidityOutOfRange
+	ReasonValidityWindowConflict      = api.ReasonValidityWindowConflict
+	ReasonHolderMismatch              = api.ReasonHolderMismatch
+	ReasonCredentialRevoked           = api.ReasonCredentialRevoked
+	ReasonCredentialStatusInvalid     = api.ReasonCredentialStatusInvalid
+	ReasonCredentialStatusUnavailable = api.ReasonCredentialStatusUnavailable
 )
 
 // ===== Option 构造器再导出 =====
